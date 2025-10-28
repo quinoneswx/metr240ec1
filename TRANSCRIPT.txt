@@ -1,0 +1,28 @@
+# On branch master
+# Untracked files:
+#   (use "git add <file>..." to include in what will be committed)
+#
+#	TRANSCRIPT.txt
+nothing added to commit but untracked files present (use "git add" to track)
+*   c1d3a31 (HEAD, master) Merge branch 'feature/refactor'
+|\  
+| * 97be369 (feature/refactor) refactor: rename mean->avg in output schema
+* | 4a37c7f feat: switch field from sin to cos
+|/  
+* 0425ca7 docs: add title to README
+* 6a86f6d chore: add .gitignore to keep large and generated files out
+* 76d44e9 feat: add computestats.py and first results
+* 9e38d7b chore: init repo with project scaffold
+diff --git a/src/compute_stats.py b/src/compute_stats.py
+index 4b171a1..94c5442 100644
+--- a/src/compute_stats.py
++++ b/src/compute_stats.py
+@@ -9,7 +9,7 @@ args = p.parse_args()
+ 
+ field = np.cos(np.linspace(0, 2*np.pi, args.n))  # stand-in for a model field
+ 
+-stats = {"N": args.n, "min": float(field.min()), "max": float(field.max()), "mean": float(field.mean())}
++stats = {"N": args.n, "min": float(field.min()), "max": float(field.max()), "avg": float(field.mean())}
+ 
+ with open("../results/summary.csv", "w", newline="") as f:
+     w = csv.DictWriter(f, fieldnames=stats.keys()); w.writeheader(); w.writerow(stats)
