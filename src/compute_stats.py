@@ -9,7 +9,7 @@ args = p.parse_args()
 
 field = np.cos(np.linspace(0, 2*np.pi, args.n))  # stand-in for a model field
 
-stats = {"N": args.n, "min": float(field.min()), "max": float(field.max()), "mean": float(field.mean())}
+stats = {"N": args.n, "min": float(field.min()), "max": float(field.max()), "avg": float(field.mean())}
 
 with open("../results/summary.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=stats.keys()); w.writeheader(); w.writerow(stats)
